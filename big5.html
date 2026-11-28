@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><style>*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0}#refitBtn,#refitMsg,[data-log],.btn.sm[data-log]{display:none!important}</style><script>window.claude={use:async()=>null};</script></head><body><div style="font:12px/1.4 system-ui,sans-serif;padding:6px 16px;background:#fff7ed;color:#9a3412;border-bottom:1px solid #fed7aa"><a href="./" style="color:inherit;font-weight:600">← All pages</a> · read-only copy · updated 28 Nov 2026 14:21 UTC</div><title>Big 5 Pricer</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><style>*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0}#refitBtn,#refitMsg,[data-log],.btn.sm[data-log]{display:none!important}</style><script>window.claude={use:async()=>null};</script></head><body><div style="font:12px/1.4 system-ui,sans-serif;padding:6px 16px;background:#fff7ed;color:#9a3412;border-bottom:1px solid #fed7aa"><a href="./" style="color:inherit;font-weight:600">← All pages</a> · read-only copy · updated 28 Nov 2026 14:33 UTC</div><title>Big 5 Pricer</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap">
@@ -105,7 +105,7 @@ tr.row .sig,tr.row .watch{white-space:normal;max-width:170px;font-size:11px;line
     <h1>Big 5 Pricer</h1>
     <p class="sub">Model fair prices for the upcoming fixtures, made before the markets open. Click a fixture for the Asian handicap and totals ladders and correct scores. <span id="asof"></span></p>
   </header>
-  <div class="warnbox">Closing-line reference: <b>Betfair Exchange</b>. BetExplorer stopped listing BetInAsia and Pinnacle around 18–21 Nov 2026; in the big five leagues the Exchange close is very liquid and close to the Asian close. A sharper Asian source is being looked for.</div>
+  
 
   <div class="bar" role="group" aria-label="Controls">
     <div class="grp"><span class="lbl">Columns</span><div class="seg"><button id="xgBtn" type="button" aria-pressed="false" title="Show or hide the model's expected goals column">Exp. goals</button></div></div><script>(()=>{let on=false;try{on=localStorage.getItem("showXG")==="1"}catch(e){}const H=document.documentElement,B=document.getElementById("xgBtn");const ap=()=>{H.classList.toggle("noxg",!on);B.setAttribute("aria-pressed",on);};ap();B.addEventListener("click",()=>{on=!on;try{localStorage.setItem("showXG",on?"1":"0")}catch(e){}ap();});})();</script>
@@ -121,7 +121,7 @@ tr.row .sig,tr.row .watch{white-space:normal;max-width:170px;font-size:11px;line
 
   <section class="card">
     <h2>Signals</h2>
-    <p class="note">Outcomes where the best bookmaker price beats the model's fair price by at least the chosen level, with the same rules as Early Bets: home or away wins only between 1.40 and 4.00 (draws and outsiders are left out; for those teams the Asian handicap is the bet, and Early Bets prices it), over/under on the main line (when the snapshot only has the 2.5 line and it is not the main one, e.g. Over 2.5 at 1.25, the card only points to the main line, which Early Bets prices), and higher minimums for the Premier League 1X2 (7%) and for 2. Bundesliga, Serie B and Ligue 2 (5%; no totals in Serie B and Ligue 2). In the Liga Portugal backtest, early prices 5%+ above the model fair saw the Asian close settle shorter than the price taken in 83% of cases. These are model gaps, not bets: check team news first.</p>
+    
     <div class="sigs" id="sigs"></div>
   </section>
 
