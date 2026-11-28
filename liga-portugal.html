@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><style>*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0}#refitBtn,#refitMsg,[data-log],.btn.sm[data-log]{display:none!important}</style><script>window.claude={use:async()=>null};</script></head><body><div style="font:12px/1.4 system-ui,sans-serif;padding:6px 16px;background:#fff7ed;color:#9a3412;border-bottom:1px solid #fed7aa"><a href="./" style="color:inherit;font-weight:600">← All pages</a> · read-only copy · updated 28 Nov 2026 14:14 UTC</div><title>Liga Portugal Pricer</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><style>*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0}#refitBtn,#refitMsg,[data-log],.btn.sm[data-log]{display:none!important}</style><script>window.claude={use:async()=>null};</script></head><body><div style="font:12px/1.4 system-ui,sans-serif;padding:6px 16px;background:#fff7ed;color:#9a3412;border-bottom:1px solid #fed7aa"><a href="./" style="color:inherit;font-weight:600">← All pages</a> · read-only copy · updated 28 Nov 2026 14:21 UTC</div><title>Liga Portugal Pricer</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap">
@@ -195,22 +195,22 @@ tr.row>td.grp-s>span.mk{display:inline-block;white-space:normal;max-width:170px;
   <div class="cols">
     <section class="card rt">
       <h2 id="rtTitle">Team ratings</h2>
-      <p class="note">Ratings are expected goal difference per game against an average opponent on neutral ground. <b>Model</b> is what the fair prices use; the next three columns show each source on its own. Scores and Concedes are the odds-based attack and defence (for Concedes, lower is better). Season columns: actual goals for–against; odds-implied goals (what the closing odds expected each team to score and concede before kick-off); and shot xG (the quality of chances actually created and allowed). When odds-implied goals beat shot xG by a lot, the market rates the team above what its chances show.</p>
+      
       <div class="scroll" style="border:0"><table id="ratings"></table></div>
     </section>
     <section class="card">
       
       <h2 style="margin-top:6px">Backtest</h2>
-      <p class="note">Rounds 5–11. Each round was priced only from matches played before it, then compared with that round's closing line.</p>
+      
       <div class="scroll" style="border:0"><table class="bt" id="bt"></table></div>
-      <p class="note">An average gap of about 2.5 points per 1X2 outcome (a median of about 7% on the home odds) is what the Asian closing line adds through team news and money in the final days. Treat gaps of 4+ points to the current market as worth a look, not as automatic bets.</p>
+      
     </section>
   </div>
   </div>
   <section class="view" id="viewOpen" hidden>
     <div class="bar">
       <div class="grp"><span class="lbl">Min. edge at opening</span><div class="seg" id="opThr"><button data-t="0" aria-pressed="false">Any edge</button><button data-t="0.03" aria-pressed="true">3%</button><button data-t="0.05" aria-pressed="false">5%</button><button data-t="0.10" aria-pressed="false">10%</button></div></div>
-      <p class="note" style="flex-basis:100%;margin:0">Does the market move towards the model after it opens? <b>Early price</b> = the best price at any non-Asian bookmaker (Betclic.pt, Betano.pt, bwin.pt, 1xBet, Stake, bet365, Betsson, Unibet…, not BetInAsia or exchanges) in the first 24 hours after the first one opens — the books you would actually bet early, usually about six days before kick-off. For each match the pick is the outcome where that price beats the model's fair odds by the most. <b>Edge at open</b> = early price ÷ model fair − 1. <b>Beat close</b> = early price ÷ fair Asian closing odds (margin removed) − 1: positive means you got a better price than where the sharp market settled. The scheduled update records each new market and the model's fair at that moment; rows marked “backfill” were rebuilt afterwards from BetExplorer history. Betclic.pt, Betano.pt and bwin.pt come from the same odds archive (they are not shown on BetExplorer's table); Placard, ESC Online and Solverde are not covered by any source we can read.</p>
+      
     </div>
     <div id="opSum" class="view"></div>
     <h3 style="margin:18px 0 6px;font-size:15px">Upcoming</h3>
@@ -224,7 +224,7 @@ tr.row>td.grp-s>span.mk{display:inline-block;white-space:normal;max-width:170px;
       <div class="grp"><span class="lbl">Feed into prices</span><div class="seg" id="nwUse"><button data-nu="1" aria-pressed="true">On</button><button data-nu="0" aria-pressed="false">Off</button></div></div>
       <div class="grp live"><span class="lbl">News scan</span><div class="adj"><span id="nwDot" class="dot"></span><span id="nwRunMsg" class="note" style="font-size:13px">Newspapers + club Facebook/X · automatically at 08:43 and 16:43</span><button class="btn" id="nwBtn">Scan news now</button></div></div>
       <div id="nwStatus" style="flex-basis:100%;display:grid;gap:8px"></div>
-      <p class="note" style="flex-basis:100%;margin:0" id="nwMsg">Each item counts for the team's next league match after it was reported. After that match the post-match update archives it (the player played, the ban was served, or the match simply happened) unless the absence is long-term or the ban runs longer — those are <b>carried over</b> and flagged until a new report re-confirms them. Archived items stay listed at the bottom for three weeks. Injuries, suspensions, doubts and returns for upcoming teams, collected twice a day (09:00 and 17:00) from Record, A Bola, O Jogo, zerozero, Maisfutebol and Google News. With "Feed into prices" on, a player reported out takes his weight off his team before lineups, and a doubt takes half; both are then skipped as lineup news when the team sheet confirms them.</p>
+      
     </div>
     <div id="nwList" class="view"></div>
   </section>
@@ -232,7 +232,7 @@ tr.row>td.grp-s>span.mk{display:inline-block;white-space:normal;max-width:170px;
     <div class="bar">
       <div class="grp"><span class="lbl">Lineup watch</span><div class="adj"><span id="luDot" class="dot"></span><span id="luMsg" class="note" style="font-size:13px"></span><button class="btn" id="luBtn">Start watching lineups</button></div></div>
       <div class="grp"><label class="lbl" for="luMult">Player weight multiplier</label><input type="number" id="luMult" step="0.1" min="0" max="3"></div>
-      <p class="note" style="flex-basis:100%;margin:0">Official team sheets appear on ligaportugal.pt about 75 minutes before kick-off, usually before anywhere else. While this tab is watching, the page checks every 2 minutes from 150 minutes before kick-off and records the exact time it first sees each team sheet, with the Betfair Exchange price at that moment and again at kick-off. When a team sheet appears it compares each XI with the team's usual starters over the last five league games, reprices the match and refreshes the market. Each missing player has their own weight: how much they play over the last six league games (minutes, recent games count more) × their Sofascore rating against the team average and their goals plus assists per 90 minutes. A first-choice goalkeeper starts at 0.14 goals. Each absence is valued against the player who replaces him. Every player gets a quality score measured against players in the same role — goalkeeper, centre-back, full-back, defensive midfielder, central midfielder, attacking midfielder, winger or striker, taken from Transfermarkt (Sofascore's profile when a player is not found there) — across attack, defence, passing and progression, rating, duels and mistakes, weighted for the role and expressed in standard deviations. Rare events (goals, assists, errors, keeper saves) are pulled towards the position average until a player has about 900 minutes, other stats until about 270, and appearances under 30 minutes count half (late-game situations distort per-90 numbers). Players with few minutes are assumed to be at backup level for their club — below average, less so at clubs with strong squads — until their own minutes show otherwise. Calibrated on 657 matches from last season and this one against the Asian close: losing a regular outfield starter (45%+ of recent minutes) costs about 0.026 goals, plus 0.020 for each standard deviation the missing player is above average, less 0.025 for each standard deviation the replacement is above average; when the player dropping out is not a regular there is no fixed cost, only the quality difference (so a better regular coming back counts in the team's favour). The replacement and goalkeeper values are measured; the missing player's value is a prior until enough pre- and post-lineup Asian odds have been recorded to measure it cleanly. A goalkeeper change costs about 0.055, plus 0.020 per standard deviation of the missing keeper and less 0.015 per standard deviation of his replacement. Before lineups, the replacement is the player who has actually stood in for him (or his most-used available backup) and the impact is scaled by how often he starts; once the team sheet is out, the real incoming player is used. Goalkeeper values are a prior (too few keeper changes to calibrate). Watching needs the Claude desktop app and keeps a browser-pane tab of its own.</p>
+      
     </div>
     <div class="lucards" id="luCards"></div>
   </section>

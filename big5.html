@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><style>*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0}#refitBtn,#refitMsg,[data-log],.btn.sm[data-log]{display:none!important}</style><script>window.claude={use:async()=>null};</script></head><body><div style="font:12px/1.4 system-ui,sans-serif;padding:6px 16px;background:#fff7ed;color:#9a3412;border-bottom:1px solid #fed7aa"><a href="./" style="color:inherit;font-weight:600">← All pages</a> · read-only copy · updated 28 Nov 2026 14:14 UTC</div><title>Big 5 Pricer</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><style>*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0}#refitBtn,#refitMsg,[data-log],.btn.sm[data-log]{display:none!important}</style><script>window.claude={use:async()=>null};</script></head><body><div style="font:12px/1.4 system-ui,sans-serif;padding:6px 16px;background:#fff7ed;color:#9a3412;border-bottom:1px solid #fed7aa"><a href="./" style="color:inherit;font-weight:600">← All pages</a> · read-only copy · updated 28 Nov 2026 14:21 UTC</div><title>Big 5 Pricer</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap">
@@ -130,13 +130,13 @@ tr.row .sig,tr.row .watch{white-space:normal;max-width:170px;font-size:11px;line
   <div class="cols">
     <section class="card rt">
       <h2 id="rtTitle">Team ratings</h2>
-      <p class="note">Ratings are expected goal difference per game against an average opponent on neutral ground. <b>Model</b> is what the prices use. <b>Trend</b> is how far the last three closing lines sat from the ratings; a fifth of it is added to the next prices. Scores and Concedes are the odds-based expected goals for and against an average side. Odds-xG is what the closing odds expected each team to score and concede this season. Promoted teams started from the average of last season's relegated sides; in the Championship and the second divisions, teams relegated from the top flight started from last season's promoted sides.</p>
+      
       <div class="scroll" style="border:0"><table id="ratings"></table></div>
     </section>
     <section class="card">
       
       <h2 style="margin-top:6px">Backtest</h2>
-      <p class="note">Each match priced only from matches played before it, then compared with its closing line. Error is the average gap per 1X2 outcome in probability points; in brackets, the same gap as ± cents on a 2.50 price.</p>
+      
       <div class="scroll" style="border:0"><table class="bt" id="bt"></table></div>
     </section>
   </div>
@@ -214,9 +214,9 @@ function sigWhen(x){const s=SEEN[x.f[7]+'-'+(x.mkt==='Total'?'tot':'res')],s2=SE
  if(s&&s.first)return 'Signal since '+tfmt(s.first)+(s.posted?' · posted '+tfmt(s.posted):'')+(pa?' · '+pa:'');
  return 'Signal since '+tfmt(s2||DATA.mkAt)+(pa&&s2&&s2!==DATA.mkAt?' · '+pa:'');}
 function renderSigs(){const all=sigList();const s=all.filter(x=>x.lg===st.lg&&(st.rd==='all'||x.f[0]===st.rd));const el=document.getElementById('sigs');
- const hid=all.length-s.length,hn=hid?`<p class="note">${hid} more signal${hid>1?'s':''} in other ${st.rd==='all'?'competitions':'competitions or rounds'} (change the filter above to see them).</p>`:'';
- if(!s.length){el.innerHTML='<p class="note">No outcome beats the fair price by this much for '+esc(DATA.leagues[st.lg].name)+(st.rd==='all'?'':' round '+st.rd)+' at the moment.</p>'+hn;return;}
- el.innerHTML=s.slice(0,40).map(x=>`<div class="sigcard"><span class="mk">${esc(DATA.leagues[x.lg].name)} · round ${x.f[0]} · kick-off ${dfmt(x.f[1])}${x.f[2]?' '+x.f[2]:''}</span><span class="mk sigt">${sigWhen(x)}</span><span>${esc(x.f[3])} – ${esc(x.f[4])}</span><b>${esc(x.off?(x.pick.startsWith('Over')?'Over':'Under')+' — main line':x.pick)} <span class="edge">${x.off?'':'+'+(x.e*100).toFixed(1)+'%'}</span></b><span class="mk">${x.off?`2.5 is not the main line here (${x.pick} ${x.price.toFixed(2)} vs fair ${x.fair.toFixed(2)}, +${(x.e*100).toFixed(1)}%): bet the main line, priced in Early Bets`:`${x.price.toFixed(2)} at ${esc(x.book)} · fair ${x.fair.toFixed(2)}${x.ref?' · Exchange '+x.ref.toFixed(2):''}`}</span></div>`).join('')+(s.length>40?`<p class="note">${s.length-40} more not shown.</p>`:'')+hn;}
+ const hid=all.length-s.length,hn=hid?``:'';
+ if(!s.length){el.innerHTML=''+hn;return;}
+ el.innerHTML=s.slice(0,40).map(x=>`<div class="sigcard"><span class="mk">${esc(DATA.leagues[x.lg].name)} · round ${x.f[0]} · kick-off ${dfmt(x.f[1])}${x.f[2]?' '+x.f[2]:''}</span><span class="mk sigt">${sigWhen(x)}</span><span>${esc(x.f[3])} – ${esc(x.f[4])}</span><b>${esc(x.off?(x.pick.startsWith('Over')?'Over':'Under')+' — main line':x.pick)} <span class="edge">${x.off?'':'+'+(x.e*100).toFixed(1)+'%'}</span></b><span class="mk">${x.off?`2.5 is not the main line here (${x.pick} ${x.price.toFixed(2)} vs fair ${x.fair.toFixed(2)}, +${(x.e*100).toFixed(1)}%): bet the main line, priced in Early Bets`:`${x.price.toFixed(2)} at ${esc(x.book)} · fair ${x.fair.toFixed(2)}${x.ref?' · Exchange '+x.ref.toFixed(2):''}`}</span></div>`).join('')+(s.length>40?``:'')+hn;}
 const PTB2=new Set(['Betano','Betclic','BetClic','bwin','Bwin','Solverde','Placard','ESC Online','Lebull']);
 const hesc=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // best PT price for a 1X2 outcome: OddsPortal read (m.pt.x/k) or BetExplorer (m.ptx/ptk)
@@ -239,7 +239,7 @@ function ladders(p,m){m=m||{};const isE=L=>Math.abs(Math.abs(L*2)%2-1)<1e-9;cons
  const ahRows=p.ahL.filter(x=>Math.abs(x.line-p.ahMain.line)<=1.01).map(x=>{const z=mA(x.line);return`<tr class="${x===p.ahMain?'main':''}"><td class="n">${fmtL(x.line)}</td>${lcell(x.home,z&&z[1],z&&z[2],tr,ptL(m,'ah',x.line,0))}<td class="n lsep">${fmtL(-x.line)}</td>${lcell(x.away,z&&z[3],z&&z[4],tr,ptL(m,'ah',x.line,1))}</tr>`;}).join('');
  const ouRows=p.ouL.filter(x=>Math.abs(x.line-p.ouMain.line)<=1.01).map(x=>{const z=mO(x.line);return`<tr class="${x===p.ouMain?'main':''}"><td class="n">${x.line.toFixed(2)}</td>${lcell(x.over,z&&z[1],z&&z[2],tt,ptL(m,'ou',x.line,0))}<td class="n lsep">${x.line.toFixed(2)}</td>${lcell(x.under,z&&z[3],z&&z[4],tt,ptL(m,'ou',x.line,1))}</tr>`;}).join('');
  const cs=p.cs.map(c=>`<div><span>${c[0]}-${c[1]}</span><span>${show(1/c[2])}</span></div>`).join('');
- return`<div class="ladders lad2"><div class="ladder"><h3>Asian handicap</h3><table>${hdAH}${ahRows}</table></div><div class="ladder"><h3>Total goals</h3><table>${hdOU}${ouRows}</table></div><div class="ladder"><h3>Most likely scores</h3><div class="cs">${cs}</div></div></div><p class="note" style="margin:6px 0 0"><span class=lfa>Fair</span> = model price · <b>Market</b> = best bookmaker price (<b class="lmk pos" style="padding:0 5px;border-radius:9px;background:var(--pos-bg)">green</b> when it beats the fair by the signal level), bookmaker in small grey · <span class=ptl>orange</span> underneath = best Portuguese bookmaker.</p>`;}
+ return`<div class="ladders lad2"><div class="ladder"><h3>Asian handicap</h3><table>${hdAH}${ahRows}</table></div><div class="ladder"><h3>Total goals</h3><table>${hdOU}${ouRows}</table></div><div class="ladder"><h3>Most likely scores</h3><div class="cs">${cs}</div></div></div>`;}
 function renderBoard(){const L=DATA.leagues[st.lg];let fx=L.fx.slice().sort((a,b)=>a[0]-b[0]||a[1].localeCompare(b[1])||(a[2]||'').localeCompare(b[2]||''));if(st.rd!=='all')fx=fx.filter(f=>f[0]===st.rd);
  let h=`<thead><tr><th>Fixture</th><th class="n xgc">Exp. goals H–A</th><th class="n gs">1</th><th class="n">X</th><th class="n">2</th><th class="n gs">AH line</th><th class="n">Home</th><th class="n">Away</th><th class="n gs">Total</th><th class="n">Over</th><th class="n">Under</th><th class="n gs">O 2.5</th><th class="n">U 2.5</th></tr></thead><tbody>`;let last=null;
  for(const f of fx){if(f[0]!==last){last=f[0];h+=`<tr class="rnd"><td colspan="13">Round ${f[0]}</td></tr>`;}
@@ -249,7 +249,7 @@ function renderBoard(){const L=DATA.leagues[st.lg];let fx=L.fx.slice().sort((a,b
   ${ahCells(p,m,st.lg)}
   ${totCells(p,m,st.lg)}
   <td class="n gs">${show(p.o25.over)}${chip(p.o25.over,o[0],totMain(o)?thrOf(st.lg,'tot'):Infinity,(m.ok||[])[0],ptL(m,'ou',2.5,0))}</td><td class="n">${show(p.o25.under)}${chip(p.o25.under,o[1],totMain(o)?thrOf(st.lg,'tot'):Infinity,(m.ok||[])[1],ptL(m,'ou',2.5,1))}</td></tr>`;
-  if(st.open===k)h+=`<tr class="detail"><td colspan="13">${ladders(p,m)}<p class="note" style="margin-top:8px">${m.n?`Market snapshot: ${m.n} bookmakers; average 1X2 ${m.xa?m.xa.map(v=>v.toFixed(2)).join(' / '):'—'}${m.xf?`; Betfair Exchange ${m.xf.map(v=>v.toFixed(2)).join(' / ')}`:''}.`:'No market open when the page was built.'}</p></td></tr>`;}
+  if(st.open===k)h+=`<tr class="detail"><td colspan="13">${ladders(p,m)}</td></tr>`;}
  document.getElementById('board').innerHTML=h+'</tbody>';
  document.querySelectorAll('#board tr.row').forEach(r=>{const t=()=>{st.open=st.open===r.dataset.k?null:r.dataset.k;renderBoard();};r.onclick=t;r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t();}};});}
 function renderRatings(){const L=DATA.leagues[st.lg];document.getElementById('rtTitle').textContent='Team ratings · '+L.name;
