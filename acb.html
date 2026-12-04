@@ -56,7 +56,7 @@ pre,.scroll{overflow-x:auto}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
-<body><div style="font:12px/1.4 system-ui,sans-serif;padding:6px 16px;background:#fff7ed;color:#9a3412;border-bottom:1px solid #fed7aa"><a href="./" style="color:inherit;font-weight:600">← All pages</a> · read-only copy · updated 03 Dec 2026 20:49 UTC</div>
+<body><div style="font:12px/1.4 system-ui,sans-serif;padding:6px 16px;background:#fff7ed;color:#9a3412;border-bottom:1px solid #fed7aa"><a href="./" style="color:inherit;font-weight:600">← All pages</a> · read-only copy · updated 04 Dec 2026 08:49 UTC</div>
 <header class="band top"><div class="wrap">
   <h1 id="title">ACB · totais na abertura da bet365</h1>
   <p>Cada entrada é registada à melhor odd do mercado quando a bet365 abre o total e comparada com o fecho sharp. Regra: edge ≥ 8% contra a fair do modelo, odd 1.80–2.10.</p>
@@ -92,7 +92,7 @@ pre,.scroll{overflow-x:auto}
     <tbody id="frows"></tbody>
   </table>
   </div>
-  <p class="note">Carrega na linha de um jogo para ver as fairs nas linhas à volta (±8 pontos): útil quando uma casa tem uma linha diferente da bet365. Fair por linha: normal com média no total do modelo e desvio-padrão 16. O alerta só dispara se a odd da bet365 ficar entre 1.80 e 2.10 e pelo menos 8% acima da fair.</p>
+  <p class="note">Carrega na linha de um jogo para ver as fairs nas linhas à volta (±8 pontos): útil quando uma casa tem uma linha diferente da bet365.</p>
 </div></section>
 
 <section class="band sec" style="padding-top:0"><div class="wrap">
@@ -195,7 +195,7 @@ function renderFairs(){
     const isO=OPEN_ROWS.has(g.id);
     let lad='';
     if(isO){const rows=[];for(let k=-8;k<=8;k++){const l=L+k,p=Phi((T-l)/sd),a=1/p,b=1/(1-p);rows.push(`<tr class="${k===0?'main':''}"><td class="n">${esc(l.toFixed(1))}</td><td class="n">${odd(a)}</td><td class="n">${odd(b)}</td><td class="n">${odd(a*(1+me))}</td><td class="n">${odd(b*(1+me))}</td></tr>`)}
-      lad=`<tr class="ladder"><td colspan="8"><table><caption>Fairs de ${esc(g.h)} – ${esc(g.a)} por linha (total ${esc(Number(T).toFixed(1).replace('.',','))}, desvio 16). Uma odd acima da coluna “+8%” tem valor nessa linha.</caption><thead><tr><th class="n">Linha</th><th class="n">Fair Over</th><th class="n">Fair Under</th><th class="n">Over +8%</th><th class="n">Under +8%</th></tr></thead><tbody>${rows.join('')}</tbody></table></td></tr>`}
+      lad=`<tr class="ladder"><td colspan="8"><table><caption>Fairs de ${esc(g.h)} – ${esc(g.a)} por linha (total ${esc(Number(T).toFixed(1).replace('.',','))}). Uma odd acima da coluna “+8%” tem valor nessa linha.</caption><thead><tr><th class="n">Linha</th><th class="n">Fair Over</th><th class="n">Fair Under</th><th class="n">Over +8%</th><th class="n">Under +8%</th></tr></thead><tbody>${rows.join('')}</tbody></table></td></tr>`}
     return `<tr><td><span class="g">${esc(g.h)} – ${esc(g.a)}</span><span class="sub">${esc(fmtD(g.ko))}</span></td>
       <td class="n g">${esc(Number(T).toFixed(1).replace('.',','))}${op?'<span class="sub">congelado na abertura</span>':''}</td>
       <td class="n"><button class="lnbtn" data-g="${esc(g.id)}" aria-expanded="${isO}" title="Ver as fairs noutras linhas">${esc(L)} ${isO?'▴':'▾'}</button>${op?'':'<span class="sub">x.5 mais próximo</span>'}</td>
