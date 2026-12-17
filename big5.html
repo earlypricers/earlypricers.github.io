@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><style>*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0}[hidden]:not([hidden=until-found i]){display:none!important}#logSec,#dlg,#nwStatus,#liveBtn,#updBtn,#nwBtn,#luBtn,#resetAdj,#refitBtn,#refitMsg,[data-log],.btn.sm[data-log],#gSeg button[data-g="log"]{display:none!important}</style><script>window.claude={use:async()=>null};</script></head><body><div style="font:12px/1.4 system-ui,sans-serif;padding:6px 16px;background:#fff7ed;color:#9a3412;border-bottom:1px solid #fed7aa"><a href="./" style="color:inherit;font-weight:600">← All pages</a> · read-only copy · updated 17 Dec 2026 16:16 UTC</div>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><style>*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0}[hidden]:not([hidden=until-found i]){display:none!important}#logSec,#dlg,#nwStatus,#liveBtn,#updBtn,#nwBtn,#luBtn,#resetAdj,#refitBtn,#refitMsg,[data-log],.btn.sm[data-log],#gSeg button[data-g="log"]{display:none!important}</style><script>window.claude={use:async()=>null};</script></head><body><div style="font:12px/1.4 system-ui,sans-serif;padding:6px 16px;background:#fff7ed;color:#9a3412;border-bottom:1px solid #fed7aa"><a href="./" style="color:inherit;font-weight:600">← All pages</a> · read-only copy · updated 17 Dec 2026 17:16 UTC</div>
 <title>Big 5 + Main Leagues Pricer</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -271,7 +271,7 @@ async function runRefit(){const b=document.getElementById('refitBtn'),msg=docume
   msg.textContent='Refit started at '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+'. You will get a notification when it is done (about 15–25 min); reload the page then. Needs your PC on with the Claude app open.';}
  catch(e){const c=e&&e.code;msg.textContent=c==='not_granted'||c==='cancelled'?'Permission to start the refit was not given.':c==='server_not_connected'?'The Claude Code Remote connector is not connected for this account.':'Could not start the refit ('+(e&&e.message||c||'error')+').';}
  b.disabled=false;}
-document.getElementById('refitBtn').addEventListener('click',runRefit);
+document.getElementById('refitBtn')?.addEventListener('click',runRefit);
 document.getElementById('asof').textContent='Results to '+new Date(DATA.asOf).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'; market snapshot '+new Date(DATA.mkAt).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'.';
 renderBt();render();
 </script>
