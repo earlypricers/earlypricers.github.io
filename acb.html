@@ -8,11 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: sóbrio, de trabalho — um quadro de registo de apostas, conclusão primeiro.
-   IDEA: a folha de estatística de jogo (box score) do basquetebol: faixa laranja da bola, números alinhados, linhas finas.
-   PICTURE: a faixa de CLV por aposta (barras horizontais, + à direita, − à esquerda) ao lado dos números-chave.
-   COLOUR and TYPE: laranja bola #e8590c dominante na faixa do título, preto, branco; acento verde-campo só no ganho. Barlow Condensed nos títulos/números, Barlow no texto.
-   LAYOUT: faixa do título, linha de números + gráfico de CLV, tabela de apostas (box score), regras no fim. */
+
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f1f1f1);--mut:light-dark(#5b5b5b,#a9a9a9);--line:light-dark(#e3e3e3,#2c2c2c);--zone:light-dark(#fff4ec,#22170f);--or:#e8590c;--orInk:#ffffff;--pos:light-dark(#0f7b3f,#3ccb7a);--neg:light-dark(#c62828,#ff6b6b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -122,7 +118,6 @@ const pct=x=>x==null||isNaN(x)?'–':(x>0?'+':x<0?'−':'')+Math.abs(x*100).toFi
 const odd=x=>x==null||isNaN(x)?'–':Number(x).toFixed(2);
 const fmtD=iso=>{if(!iso)return'';const d=new Date(iso);return d.toLocaleString('pt-PT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Lisbon'})};
 let BETS=[],META=null,FILTER='all';
-// melhor odd (Nuno, 1 Dez 2026): preço, edge, CLV e lucro contam à melhor odd do mercado, não à bet365
 const px=b=>b.price||b.b365,cv=b=>b.clvBest!=null?b.clvBest:b.clv,ed=b=>b.fair?px(b)/b.fair-1:b.edge;
 function stats(){
   const done=BETS.filter(b=>cv(b)!=null&&!b.silent);
