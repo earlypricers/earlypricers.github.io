@@ -242,7 +242,7 @@ document.getElementById('viewSeg').onclick=e=>{const b=e.target.closest('button'
 document.getElementById('thrSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.thr=+b.dataset.t;save();render();};
 async function runRefit(){const b=document.getElementById('refitBtn'),msg=document.getElementById('refitMsg');b.disabled=true;msg.textContent='Starting the refit…';
  try{const m=window.claude&&window.claude.use?await window.claude.use('mcp'):null;if(!m){msg.textContent='Refit works when this page is open on claude.ai.';b.disabled=false;return;}
-  await m.callTool('Claude Code Remote','fire_trigger',{trigger_id:'trig_01GL7Q9WucVAw2Zub8R8rgwX',text:'Manual refit requested from the Big 5 + Main Leagues Pricer at '+new Date().toISOString()+'.'},{cache:false});
+  await m.callTool('Claude Code Remote','fire_trigger',{trigger_id:'trig_01GL7Q9WucVAw2Zub8R8rgwX',text:''+new Date().toISOString()+'.'},{cache:false});
   msg.textContent='Refit started at '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+'. You will get a notification when it is done (about 15–25 min); reload the page then. Needs your PC on with the Claude app open.';}
  catch(e){const c=e&&e.code;msg.textContent=c==='not_granted'||c==='cancelled'?'Permission to start the refit was not given.':c==='server_not_connected'?'The Claude Code Remote connector is not connected for this account.':'Could not start the refit ('+(e&&e.message||c||'error')+').';}
  b.disabled=false;}
